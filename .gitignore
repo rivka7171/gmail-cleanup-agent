@@ -1,0 +1,26 @@
+# secrets
+.env
+token.json
+credentials.json
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# frontend
+frontend/node_modules/
+agent/static/
+
+# build output
+build/
+dist/
+*.spec
+
+# OS / tools
+.DS_Store
+.claude/
+.qodo/
+skills-lock.json
+{agent,evals*/

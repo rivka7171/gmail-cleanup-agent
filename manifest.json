@@ -1,0 +1,58 @@
+{
+  "name": "Gmail Cleanup Agent",
+  "version": "1.0.0",
+  "description": "A LangGraph agent specialized in cleaning Gmail mailboxes by user-defined criteria. The user defines deletion criteria (sender, age, size, category, attachments, labels), previews exactly which messages match and why, and approves before anything moves to Trash. Gmail is accessed through a built-in MCP server.",
+  "creator_name": "Rivka Breuer",
+  "contact_information": "TODO: replace with your contact email before publishing",
+  "release_date": "2026-12-03",
+  "repository_url": "https://github.com/rivka7171/gmail-cleanup-agent",
+  "download_url": "https://github.com/rivka7171/gmail-cleanup-agent/releases/download/v1.0.0/agent.exe",
+
+  "target_audience": "Gmail users with cluttered inboxes, people approaching their storage limit",
+  "professional_fields": [
+    "Personal Productivity",
+    "Email Management",
+    "Digital Organization"
+  ],
+  "tasks_capable_of_performing": [
+    "Delete (move to Trash) messages that match user-defined criteria",
+    "Find and clean large attachments",
+    "Archive messages from specific senders or periods",
+    "Label messages in bulk",
+    "Detect newsletters and promotional mail",
+    "Protect senders from ever being cleaned (protected list)",
+    "Undo a cleanup (restore from Trash)",
+    "Export a cleanup report (CSV)"
+  ],
+  "examples_of_suitable_questions": [
+    "Delete all newsletters older than 1 year",
+    "Archive emails larger than 10MB",
+    "Clean up promotional emails older than 6 months that I never read",
+    "Label all LinkedIn notifications as Social-Archive"
+  ],
+
+  "technical_specifications": {
+    "framework": "LangGraph",
+    "llm_provider": "OpenRouter",
+    "monitoring": "LangSmith",
+    "supported_models": [
+      "meta-llama/llama-3.3-70b-instruct:free",
+      "google/gemma-3-27b-it:free",
+      "openai/gpt-4o-mini",
+      "anthropic/claude-3-haiku"
+    ],
+    "interfaces": ["Web UI (React) served locally"],
+    "features_enabled": {
+      "rag": false,
+      "web_search": false,
+      "code_execution": false,
+      "mcp_support": true
+    },
+    "mcp_integrations": ["gmail-cleanup (local stdio MCP server wrapping the Gmail API)"],
+    "required_permissions": [
+      "gmail.modify",
+      "local_file_read",
+      "local_file_write"
+    ]
+  }
+}
