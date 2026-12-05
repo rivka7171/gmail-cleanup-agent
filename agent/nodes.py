@@ -110,7 +110,7 @@ def guardrails_node(state: dict, config) -> dict:
             'Reply with JSON only: {"in_scope": true|false, "injection": true|false, "reason": "<short Hebrew>"}')},
         {"role": "user", "content": _untrusted("request", analysis.sanitize(text, 600))},
     ]
-    reply, step = _llm(state, "guardrails", messages, max_tokens=120)
+    reply, step = _llm(state, "guardrails", messages, max_tokens=400)
     try:
         verdict = extract_json(reply)
     except Exception:
@@ -175,7 +175,7 @@ def translate_node(state: dict, config) -> dict:
                 "Reply with a single JSON object, no prose.")},
             {"role": "user", "content": _untrusted("request", analysis.sanitize(text, 600))},
         ]
-        reply, step = _llm(state, "translate", messages, max_tokens=400)
+        reply, step = _llm(state, "translate", messages, max_tokens=800)
         steps.append(step)
         try:
             form = _merge_text(form, extract_json(reply))
@@ -298,7 +298,7 @@ def evaluator_node(state: dict, config) -> dict:
                     f"Matches: {len(emails)} (high-risk {high}, medium {medium})\n{analysis.sanitize(summary, 1500)}")},
     ]
     try:
-        reply, step = _llm(state, "evaluator", messages, max_tokens=200)
+        reply, step = _llm(state, "evaluator", messages, max_tokens=500)
         steps.append(step)
         parsed = extract_json(reply)
         score = max(1.0, min(5.0, float(parsed.get("score"))))

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "A LangGraph agent specialized in cleaning Gmail mailboxes by user-defined criteria. The user defines deletion criteria (sender, age, size, category, attachments, labels), previews exactly which messages match and why, and approves before anything moves to Trash. Gmail is accessed through a built-in MCP server.",
   "creator_name": "Rivka Breuer",
-  "contact_information": "TODO: replace with your contact email before publishing",
+  "contact_information": "rivka7171@gmail.com",
   "release_date": "2026-12-03",
   "repository_url": "https://github.com/rivka7171/gmail-cleanup-agent",
   "download_url": "https://github.com/rivka7171/gmail-cleanup-agent/releases/download/v1.0.0/agent.exe",
@@ -36,12 +36,12 @@
     "llm_provider": "OpenRouter",
     "monitoring": "LangSmith",
     "supported_models": [
-      "meta-llama/llama-3.3-70b-instruct:free",
-      "google/gemma-3-27b-it:free",
+      "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "nvidia/nemotron-3.5-super-vl:free",
       "openai/gpt-4o-mini",
-      "anthropic/claude-3-haiku"
+      "anthropic/claude-haiku-5.5"
     ],
-    "interfaces": ["Web UI (React) served locally"],
+    "interfaces": ["Interactive CLI (agent.exe)", "Web UI (React) served locally (agent.exe --web)"],
     "features_enabled": {
       "rag": false,
       "web_search": false,

@@ -25,9 +25,9 @@ from agent.analysis import RISK_ORDER  # noqa: E402
 from agent.llm import call_llm, extract_json, totals  # noqa: E402
 
 MODELS = env_list("EVAL_MODELS", [
-    "meta-llama/llama-3.3-70b-instruct:free",
-    "google/gemma-3-27b-it:free",
-    "anthropic/claude-3-haiku",
+    "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "nvidia/nemotron-3.5-super-vl:free",
+    "anthropic/claude-haiku-5.5",
 ])
 JUDGE_MODEL = os.getenv("EVAL_JUDGE", "openai/gpt-4o-mini")  # fixed for all comparisons
 
@@ -79,7 +79,7 @@ def judge(task: dict, run: dict) -> dict:
             f"Agent output to score:\n{json.dumps(plan, ensure_ascii=False)[:6000]}\n\n"
             'Reply with JSON only: {"relevance": n, "accuracy": n, "completeness": n, "format": n, "reason": "..."}')},
     ]
-    reply, step = call_llm(messages, model=JUDGE_MODEL, max_tokens=300, step="judge")
+    reply, step = call_llm(messages, model=JUDGE_MODEL, max_tokens=600, step="judge")
     return {**extract_json(reply), "_usage": step}
 
 

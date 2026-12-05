@@ -26,7 +26,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "openrouter_api_key": "",
     "langsmith_api_key": "",
     "langsmith_project": "gmail-cleanup-agent",
-    "model": "meta-llama/llama-3.3-70b-instruct:free",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
     # Model whose price is used to compute the *theoretical* cost of free models.
     "equivalent_model": "openai/gpt-4o-mini",
     "min_age_days": 30,

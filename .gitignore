@@ -23,4 +23,3 @@ dist/
 .claude/
 .qodo/
 skills-lock.json
-{agent,evals*/

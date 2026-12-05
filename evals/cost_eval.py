@@ -23,7 +23,7 @@ from common import require_key, shutdown, write_csv  # noqa: E402
 from agent import config, runner  # noqa: E402
 from agent.llm import totals  # noqa: E402
 
-FREE_MODEL = os.getenv("EVAL_FREE_MODEL", "meta-llama/llama-3.3-70b-instruct:free")
+FREE_MODEL = os.getenv("EVAL_FREE_MODEL", "nvidia/nemotron-3-ultra-550b-a55b:free")
 PAID_MODEL = os.getenv("EVAL_PAID_MODEL", "openai/gpt-4o-mini")
 
 TASKS = [
